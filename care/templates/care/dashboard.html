@@ -1,0 +1,9 @@
+{% extends "care/base.html" %}{% block content %}
+<h1>Today’s care</h1><p>{{ total }} patients under care</p>
+<section class="sheet urgent"><h2>Latest pain score 7 or higher</h2>
+{% for p, s in alerts %}<a class="row" href="{% url 'patient' p.pk %}"><b class="score">{{ s.pain }}</b><span>{{ p.name }}<small>Recorded {{ s.recorded_at|date:"d M, H:i" }}</small></span></a>
+{% empty %}<p>No high pain scores in the latest records.</p>{% endfor %}</section>
+<div class="grid">
+<section class="sheet"><h2>Overdue visits</h2>{% for v in overdue %}<a class="row" href="{% url 'patient' v.patient.pk %}"><span>{{ v.patient }}<small>{{ v.when|date:"d M, H:i" }}, {{ v.staff_name }}</small></span></a>{% empty %}<p>Nothing overdue.</p>{% endfor %}</section>
+<section class="sheet"><h2>Upcoming visits</h2>{% for v in upcoming %}<a class="row" href="{% url 'patient' v.patient.pk %}"><span>{{ v.patient }}<small>{{ v.when|date:"d M, H:i" }}, {{ v.staff_name }}</small></span></a>{% empty %}<p>No visits scheduled. Add one from a patient’s page.</p>{% endfor %}</section>
+</div>{% endblock %}

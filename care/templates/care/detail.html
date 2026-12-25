@@ -1,0 +1,14 @@
+{% extends "care/base.html" %}{% block content %}
+<h1>{{ p.name }}</h1><p>{{ p.diagnosis }}. Born {{ p.date_of_birth|date:"d M Y" }}. {% if role != "patient" %}<a href="{% url 'patient_edit' p.pk %}">Edit details</a>{% endif %}</p>
+<section class="sheet"><p><b>Doctor:</b> {% if p.doctor %}{{ p.doctor.first_name|default:p.doctor.username }}{% else %}Not assigned{% endif %}</p><p><b>Allergies:</b> {{ p.allergies|default:"Not recorded" }}</p>
+<p><b>Caregiver:</b> {{ p.caregiver_name|default:"Not recorded" }} {{ p.caregiver_phone }}</p>
+<p><b>Care goals and wishes:</b> {{ p.care_goals|default:"Not recorded" }}</p>
+<p><b>Phone and address:</b> {{ p.phone }} {{ p.address }}</p></section>
+<div class="grid">
+<section class="sheet"><h2>Symptoms</h2><a class="button" href="{% url 'add' p.pk 'symptom' %}">Add symptom</a>
+{% for s in p.symptoms.all %}<div class="row"><b class="score">{{ s.pain }}</b><span>{{ s.notes|default:"No notes" }}<small>{{ s.recorded_at|date:"d M, H:i" }}</small></span></div>{% endfor %}</section>
+<section class="sheet"><h2>Medicines</h2>{% if role == "admin" or role == "doctor" %}<a class="button" href="{% url 'add' p.pk 'medication' %}">Add medicine</a>{% endif %}
+{% for m in p.medications.all %}<div class="row"><span>{{ m.name }}, {{ m.dose }}<small>{{ m.frequency }}{% if not m.active %} (stopped){% endif %}</small></span></div>{% endfor %}</section>
+<section class="sheet"><h2>Home visits</h2>{% if role != "patient" %}<a class="button" href="{% url 'add' p.pk 'visit' %}">Add visit</a>{% endif %}
+{% for v in p.visits.all %}<div class="row"><span>{{ v.purpose }}<small>{{ v.when|date:"d M, H:i" }}, {{ v.staff_name }}{% if v.completed %} (done){% endif %}</small></span></div>{% endfor %}</section>
+</div>{% endblock %}

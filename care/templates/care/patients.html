@@ -1,0 +1,5 @@
+{% extends "care/base.html" %}{% block content %}
+<h1>Patients</h1>{% if role != "doctor" %}<p><a class="button" href="{% url 'patient_new' %}">Add patient</a></p>{% endif %}
+<input id="search" type="search" placeholder="Search by name or diagnosis" aria-label="Search patients">
+<section class="sheet">{% for p in patients %}<a class="row patient" href="{% url 'patient' p.pk %}"><span>{{ p.name }}<small>{{ p.diagnosis }}{% if not p.active %} (not under care){% endif %}</small></span></a>
+{% empty %}<p>No patients yet. Add your first one.</p>{% endfor %}</section>{% endblock %}
